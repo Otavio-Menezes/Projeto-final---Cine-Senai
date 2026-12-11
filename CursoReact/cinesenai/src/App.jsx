@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { Navbar } from "./components/NavBar";
+import { NavBar } from "./components/NavBar";
 import { Home } from "./pages/Home";
 import { Rodape } from "./components/Rodape";
 import { DetalheFilme } from "./pages/DetalheFilme";
@@ -15,7 +15,7 @@ function App () {
   return (
   <BrowserRouter> 
   <AuthProvider>
-    <Navbar />
+    <NavBar />
     
     <Routes>
       <Route path="/" element={<Home />} />
