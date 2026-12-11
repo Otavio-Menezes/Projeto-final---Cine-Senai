@@ -1,8 +1,8 @@
-import "./Navbar.css";
+import "./NavBar.css";
 import { Link, useLocation, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-export const Navbar = () => {
+export const NavBar = () => {
   //useLocation mostra o link atual
   const location = useLocation();
   const isActive = (path) => (location.pathname === path ? "active" : "");
