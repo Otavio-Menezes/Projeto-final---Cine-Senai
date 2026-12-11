@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { api } from "../services/api";
-import { formatarData, formatarHora, formatarPreco } from "../utils/formatar";
+import { formatarData, formatarHora, formatarPreco } from "../Utils/formatar";
 import { agruparPorFileira } from "../Utils/assentos";
 import "./ReservaAssentos.css";
 
