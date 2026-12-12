@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { api } from '../services/api';
-import { formatarData, formatarHora, formatarPreco } from '../Utils/formatar';
-import './MinhasReservas.css';
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { api } from "../services/api";
+import { formatarData, formatarHora, formatarPreco } from "../Utils/formatar";
+import "./MinhasReservas.css";
 
 export const MinhasReservas = () => {
   const [reservas, setReservas] = useState([]);
@@ -23,7 +23,7 @@ export const MinhasReservas = () => {
   }, []);
 
   const cancelar = async (id) => {
-    if (!window.confirm('Deseja cancelar esta reserva?')) return;
+    if (!window.confirm("Deseja cancelar esta reserva?")) return;
 
     try {
       await api.reservas.cancelar(id);
@@ -47,7 +47,9 @@ export const MinhasReservas = () => {
       {reservas.length === 0 && (
         <div className="glass reservas-empty">
           <h3>Você ainda não tem reservas</h3>
-          <Link to="/" className="btn btn-primary">Ver filmes em cartaz</Link>
+          <Link to="/" className="btn btn-primary">
+            Ver filmes em cartaz
+          </Link>
         </div>
       )}
 
@@ -59,25 +61,50 @@ export const MinhasReservas = () => {
             </div>
 
             <div className="reserva-details">
-              <h3 className="reserva-film-title">{reserva.sessao.filme.titulo}</h3>
+              <h3 className="reserva-film-title">
+                {reserva.sessao.filme.titulo}
+              </h3>
               <div className="reserva-meta">
-                <span><strong>Sala:</strong> {reserva.sessao.sala.nome}</span>
-                <span><strong>Data:</strong> {formatarData(reserva.sessao.inicio)}</span>
-                <span><strong>Horário:</strong> {formatarHora(reserva.sessao.inicio)}</span>
-                <span><strong>Poltronas:</strong> {reserva.assentos.map((a) => a.fileira + a.numero).join(', ')}</span>
+                <span>
+                  <strong>Sala:</strong> {reserva.sessao.sala.nome}
+                </span>
+                <span>
+                  <strong>Data:</strong> {formatarData(reserva.sessao.inicio)}
+                </span>
+                <span>
+                  <strong>Horário:</strong>{" "}
+                  {formatarHora(reserva.sessao.inicio)}
+                </span>
+                <span>
+                  <strong>Poltronas:</strong>{" "}
+                  {reserva.assentos.map((a) => a.fileira + a.numero).join(", ")}
+                </span>
               </div>
             </div>
 
             <div className="reserva-pricing">
               <div className="reserva-valor">
                 <div className="reserva-valor-label">Valor pago:</div>
-                <div>{formatarPreco(reserva.assentos.length * reserva.sessao.preco)}</div>
+                <div>
+                  {formatarPreco(
+                    reserva.assentos.length * reserva.sessao.preco,
+                  )}
+                </div>
               </div>
-              <span className={reserva.status === 'ATIVA' ? 'badge badge-success' : 'badge badge-warning'}>
-                {reserva.status === 'ATIVA' ? 'Ativa' : 'Cancelada'}
+              <span
+                className={
+                  reserva.status === "ATIVA"
+                    ? "badge badge-success"
+                    : "badge badge-warning"
+                }
+              >
+                {reserva.status === "ATIVA" ? "Ativa" : "Cancelada"}
               </span>
-              {reserva.status === 'ATIVA' && (
-                <button onClick={() => cancelar(reserva.id)} className="btn btn-danger reserva-cancel-btn">
+              {reserva.status === "ATIVA" && (
+                <button
+                  onClick={() => cancelar(reserva.id)}
+                  className="btn btn-danger reserva-cancel-btn"
+                >
                   Cancelar
                 </button>
               )}

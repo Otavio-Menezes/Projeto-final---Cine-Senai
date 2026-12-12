@@ -25,9 +25,7 @@ function App () {
       <Route path="/Login" element={<Login />} />
       <Route path="/sessoes" element={<Sessoes />} />
 
-      <Route path="/minhas-reservas" element={
-      <ProtectedRoute><h1 className="container">Em breve</h1></ProtectedRoute>
-      } />
+      
 
       <Route path="/admin" element={
       <ProtectedRoute somenteAdmin><h1 className="container">Em breve</h1></ProtectedRoute>
@@ -36,11 +34,13 @@ function App () {
       <Route path="/reservas/nova/:sessaoId" element={
       <ProtectedRoute><ReservaAssentos /></ProtectedRoute>
       } />
-      </Routes>
 
-      <Route path="/minhas-reservas" element={
+       <Route path="/minhas-reservas" element={
       <ProtectedRoute><MinhasReservas /></ProtectedRoute>
       } />
+      </Routes>
+
+     
 
     <Rodape />
     </AuthProvider>
